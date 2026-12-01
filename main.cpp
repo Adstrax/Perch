@@ -560,8 +560,8 @@ static void DrawContentHorizontal(Graphics& g, int w, int h, const Color& accent
 
     std::wstring uv, uu; FormatSpeed(g_upBps, uv, uu);
     std::wstring dv, du; FormatSpeed(g_downBps, dv, du);
-    DrawSpeedInline(g, upCx, cy, upW, uv, uu, true, CyanR(), CyanG(), CyanB(), 12.0f*sc);
-    DrawSpeedInline(g, downCx, cy, downW, dv, du, false, accent.GetR(), accent.GetG(), accent.GetB(), 12.0f*sc);
+    DrawSpeedInline(g, upCx, cy, upW, uv, uu, true, accent.GetR(), accent.GetG(), accent.GetB(), 12.0f*sc);
+    DrawSpeedInline(g, downCx, cy, downW, dv, du, false, CyanR(), CyanG(), CyanB(), 12.0f*sc);
 
     // CPU:标签 + 百分比同一行
     Font fBadge(L"Segoe UI", 9.0f*sc, FontStyleBold, UnitPixel, nullptr);
@@ -670,9 +670,9 @@ static void DrawContent(Graphics& g, int w, int h)
     std::wstring uv, uu; FormatSpeed(g_upBps, uv, uu);
     std::wstring dv, du; FormatSpeed(g_downBps, dv, du);
     float vPx = FitValueFont(g, uv.c_str(), dv.c_str(), rowW, 11.0f*sc);
-    DrawSpeedRow(g, cx, y, rowW, uv, uu, true, CyanR(), CyanG(), CyanB(), vPx);
+    DrawSpeedRow(g, cx, y, rowW, uv, uu, true, ar, ag, ab, vPx);
     y += Px(36*sc);
-    DrawSpeedRow(g, cx, y, rowW, dv, du, false, ar, ag, ab, vPx);
+    DrawSpeedRow(g, cx, y, rowW, dv, du, false, CyanR(), CyanG(), CyanB(), vPx);
     y += Px(36*sc);
 
     g.FillRectangle(&sep, (REAL)Px(8*sc), (REAL)y, (REAL)(w - Px(16*sc)), (REAL)(1.0f*sc));
@@ -1123,7 +1123,7 @@ static void SetAutoStart(bool on)
     }
 }
 
-static const wchar_t* kAppVersion = L"3.5.0";
+static const wchar_t* kAppVersion = L"3.5.1";
 
 static void ShowAbout()
 {

@@ -1,6 +1,6 @@
 # Perch
 
-> **v3.5.0** &mdash; Perch now keeps a single Windows startup entry: the registry is authoritative and legacy Startup-folder shortcuts are migrated or removed automatically.
+> **v3.5.1** &mdash; upload and download arrow colors now match their intended directions in both vertical and horizontal layouts.
 
 A tiny, native Windows network-speed monitor widget (C++ / Win32, no .NET).
 
